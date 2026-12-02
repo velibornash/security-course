@@ -19,12 +19,6 @@
                  th:aria-valuenow="${progressPercent}" aria-valuemin="0" aria-valuemax="100"></div>
         </div>
 
-        <a th:if="${progressPercent == 100}" href="/quiz" class="btn btn-success">
-            <i class="bi bi-clipboard-check"></i> Završni test
-        </a>
-        <a th:unless="${progressPercent == 100}" href="/quiz" class="btn btn-outline-secondary">
-            Završni test (preporučeno nakon svih lekcija)
-        </a>
     </div>
 
     <h4 class="mb-3">Sadržaj kursa</h4>

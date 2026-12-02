@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -34,7 +35,7 @@ public class QuizAttempt {
     private String certificatePdfUrl; // URL to saved PDF certificate file
 
     @Builder.Default
-    private LocalDateTime attemptedAt = LocalDateTime.now();
+    private LocalDateTime attemptedAt = LocalDateTime.now(ZoneId.of("Europe/Belgrade"));
 
     @OneToMany(mappedBy = "attempt", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default

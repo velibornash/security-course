@@ -13,6 +13,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.UUID;
 
@@ -55,12 +56,13 @@ public class CourseService {
     @Transactional
     public void markLessonCompleted(User user, Long lessonId) {
         Lesson lesson = getLesson(lessonId);
+        LocalDateTime nowBelgrade = LocalDateTime.now(ZoneId.of("Europe/Belgrade"));
         progressRepository.findByUserIdAndLessonId(user.getId(), lessonId)
                 .ifPresentOrElse(
                         p -> {
                             if (!p.isCompleted()) {
                                 p.setCompleted(true);
-                                p.setCompletedAt(LocalDateTime.now());
+                                p.setCompletedAt(nowBelgrade);
                                 progressRepository.save(p);
                             }
                         },
@@ -68,9 +70,13 @@ public class CourseService {
                                 .user(user)
                                 .lesson(lesson)
                                 .completed(true)
-                                .completedAt(LocalDateTime.now())
+                                .completedAt(nowBelgrade)
                                 .build())
                 );
+    }
+
+    private LocalDateTime nowBelgrade() {
+        return LocalDateTime.now(ZoneId.of("Europe/Belgrade"));
     }
 
     public boolean isLessonCompleted(Long userId, Long lessonId) {

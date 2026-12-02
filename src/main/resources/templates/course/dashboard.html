@@ -25,7 +25,9 @@
     <div th:each="section : ${sections}" class="card mb-3">
         <div class="card-header fw-bold" th:text="${section.title}">Sekcija</div>
         <ul class="list-group list-group-flush">
-            <li th:each="lesson : ${section.lessons}" class="list-group-item d-flex justify-content-between align-items-center">
+            <li th:each="lesson : ${section.lessons}"
+                th:if="${lesson.title != 'Završni kviz'}"
+                class="list-group-item d-flex justify-content-between align-items-center">
                 <a th:href="@{/lesson/{id}(id=${lesson.id})}" th:text="${lesson.title}" class="text-decoration-none">Lekcija</a>
                 <i class="bi bi-chevron-right text-muted"></i>
             </li>
